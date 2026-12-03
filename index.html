@@ -1,0 +1,459 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8d405c">
+<title>Shandilya & Jyothi | Wedding Invitation</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#fff8f7;
+ color:#754254;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+.hero{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:25px;
+ background:
+ radial-gradient(circle at 15% 15%,#f6d5df,transparent 35%),
+ radial-gradient(circle at 85% 85%,#f4d0dc,transparent 35%),
+ #fff5f4;
+ position:relative;
+}
+.hero:before,.hero:after{
+ content:"❀";
+ position:absolute;
+ color:#d99caf;
+ font-size:100px;
+ opacity:.3;
+}
+.hero:before{top:20px;left:15px}
+.hero:after{bottom:20px;right:15px}
+
+.envelope{
+ width:100%;
+ max-width:430px;
+ text-align:center;
+ padding:45px 22px;
+ background:#fffaf8;
+ border:2px solid #d8b18d;
+ outline:1px solid #d8b18d;
+ outline-offset:6px;
+ box-shadow:0 20px 60px #9d526c25;
+ animation:appear 1.5s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(30px) scale(.95)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.seal{
+ width:65px;height:65px;
+ border-radius:50%;
+ background:linear-gradient(135deg,#bd8291,#843c59);
+ color:white;
+ display:grid;
+ place-items:center;
+ margin:22px auto;
+ font-size:27px;
+ box-shadow:0 5px 18px #9d526c55;
+}
+.small{
+ font-size:11px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ color:#aa657d;
+}
+.envelope h1{
+ font-size:clamp(34px,8vw,48px);
+ font-weight:normal;
+ line-height:1.2;
+ margin:20px 0;
+ color:#813c57;
+}
+.subtitle{font-style:italic;line-height:1.8;margin:15px 0}
+.open-btn{
+ background:linear-gradient(135deg,#b66d87,#813b57);
+ border:0;color:white;
+ padding:15px 30px;
+ border-radius:35px;
+ cursor:pointer;
+ letter-spacing:1px;
+ margin-top:20px;
+ box-shadow:0 8px 20px #813b5740;
+}
+.open-btn:active{transform:scale(.96)}
+
+#invitation{display:none}
+section{
+ padding:75px 20px;
+ text-align:center;
+}
+.pink{background:#fff0f3}
+.inner{max-width:750px;margin:auto}
+.label{
+ font-size:11px;
+ letter-spacing:4px;
+ color:#b16e86;
+ text-transform:uppercase;
+}
+h2{
+ font-size:clamp(30px,7vw,43px);
+ font-weight:normal;
+ margin:18px 0;
+ color:#843d58;
+}
+.names{
+ font-size:clamp(32px,8vw,49px);
+ line-height:1.4;
+ color:#843d58;
+}
+.amp{color:#c39a69;font-style:italic;font-size:27px}
+.ornament{margin:25px;color:#c59b70;letter-spacing:9px}
+.desc{line-height:2;color:#876777;margin:15px auto}
+.event{
+ max-width:550px;
+ margin:25px auto;
+ padding:30px 20px;
+ background:#fffdfb;
+ border:1px solid #ebd2d7;
+ box-shadow:0 10px 30px #843d580d;
+}
+.event h3{
+ font-size:25px;
+ font-weight:normal;
+ margin:15px 0;
+ color:#843d58;
+}
+.date{
+ font-size:23px;
+ margin:15px 0;
+ color:#a45d77;
+}
+.directions{
+ display:inline-block;
+ text-decoration:none;
+ background:#9b526c;
+ color:white;
+ padding:13px 23px;
+ border-radius:30px;
+ margin-top:18px;
+ font:12px Arial,sans-serif;
+}
+.countdown{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px;
+ max-width:500px;
+ margin:30px auto;
+}
+.time{
+ background:#fff;
+ border:1px solid #edd6dc;
+ padding:18px 5px;
+}
+.time strong{
+ display:block;
+ font-size:27px;
+ color:#9c536e;
+}
+.time span{
+ font:10px Arial,sans-serif;
+ letter-spacing:1px;
+}
+.footer{
+ background:#71384f;
+ color:#fff1f4;
+ padding:25px;
+ text-align:center;
+}
+.footer small{
+ font:10px Arial,sans-serif;
+ letter-spacing:1px;
+}
+.music-btn{
+ position:fixed;
+ right:16px;bottom:16px;
+ border:0;border-radius:50%;
+ width:45px;height:45px;
+ background:#9b526c;color:white;
+ z-index:5;display:none;
+ cursor:pointer;
+}
+.reveal{
+ opacity:0;
+ transform:translateY(25px);
+ transition:all .9s ease;
+}
+.reveal.visible{
+ opacity:1;
+ transform:translateY(0);
+}
+@media(max-width:450px){
+ section{padding:60px 15px}
+ .countdown{gap:6px}
+ .time{padding:13px 3px}
+ .time strong{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING SCREEN -->
+<header class="hero" id="cover">
+ <div class="envelope">
+  <div class="small">A Wedding Celebration</div>
+  <div class="seal">❀</div>
+  <div class="small">Together with our families</div>
+  <h1>Wedding<br>Invitation</h1>
+  <div class="ornament">✧ ❀ ✧</div>
+  <p class="subtitle">
+   You are cordially invited<br>
+   to celebrate a beautiful beginning.
+  </p>
+  <button class="open-btn" onclick="openCard()">
+   ✧ Open Invitation ✧
+  </button>
+ </div>
+</header>
+
+<!-- MAIN INVITATION -->
+<main id="invitation">
+
+<section>
+ <div class="inner reveal">
+  <div class="label">With the blessings of the Almighty</div>
+  <div class="ornament">❀ ─ ✧ ─ ❀</div>
+  <h2>Wedding Invitation</h2>
+  <p class="desc">
+   With immense joy and happiness,
+   we invite you to bless the wedding ceremony of
+  </p>
+  <div class="names">
+   Shandilya Venkat
+   <div class="amp">&</div>
+   Jyothi Latha
+  </div>
+  <div class="ornament">✧ ❀ ✧</div>
+  <p class="desc">
+   Your gracious presence and blessings
+   will make this occasion more memorable.
+  </p>
+ </div>
+</section>
+
+<!-- WEDDING COUNTDOWN -->
+<section class="pink">
+ <div class="inner reveal">
+  <div class="label">The Wedding Ceremony</div>
+  <h2>Save The Date</h2>
+  <div class="date">18 December 2026</div>
+  <p class="desc">Muhurtham · 8:05 PM</p>
+
+  <div class="countdown" id="countdown">
+   <div class="time">
+    <strong id="days">00</strong>
+    <span>DAYS</span>
+   </div>
+   <div class="time">
+    <strong id="hours">00</strong>
+    <span>HOURS</span>
+   </div>
+   <div class="time">
+    <strong id="minutes">00</strong>
+    <span>MINUTES</span>
+   </div>
+   <div class="time">
+    <strong id="seconds">00</strong>
+    <span>SECONDS</span>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- WEDDING VENUE -->
+<section>
+ <div class="inner reveal">
+  <div class="label">Join us for the celebration</div>
+  <h2>Wedding Venue</h2>
+
+  <div class="event">
+   <div class="ornament">❀</div>
+   <h3>J. Nagendra Rao,<br>
+   Varalakshmi Kalyanamandapam</h3>
+   <p class="desc">
+    Kammamgunta Road,<br>
+    Nuzvid
+   </p>
+   <p class="date">18 December · 8:05 PM</p>
+
+   <a class="directions"
+   target="_blank"
+   rel="noopener"
+   href="https://www.google.com/maps/search/?api=1&query=J+Nagendra+Rao+Varalakshmi+Kalyanamandapam+Kammamgunta+Road+Nuzvid">
+   📍 Get Directions
+   </a>
+  </div>
+ </div>
+</section>
+
+<!-- RECEPTION -->
+<section class="pink">
+ <div class="inner reveal">
+  <div class="label">Celebrate with us</div>
+  <h2>Reception & Lunch</h2>
+  <div class="date">20 December 2026</div>
+  <p class="desc">11:00 AM</p>
+
+  <div class="event">
+   <div class="ornament">❀</div>
+   <h3>Anne Vari Kalyanamandapam</h3>
+   <p class="desc">
+    Opp. Kamineni Hospital,<br>
+    100 Feet Road,<br>
+    Nuzvid, Vijayawada-7
+   </p>
+
+   <a class="directions"
+   target="_blank"
+   rel="noopener"
+   href="https://www.google.com/maps/search/?api=1&query=Anne+Vari+Kalyanamandapam+Opp+Kamineni+Hospital+100+Feet+Road+Nuzvid">
+   📍 Get Directions
+   </a>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="inner reveal">
+  <div class="ornament">✧ ❀ ✧</div>
+  <h2>We Await Your Presence</h2>
+  <p class="desc">
+   Your blessings are the most precious gift
+   on our special day.
+  </p>
+  <div class="names" style="font-size:27px">
+   Shandilya Venkat<br>&<br>Jyothi Latha
+  </div>
+ </div>
+</section>
+
+<footer class="footer">
+ <small>Designed by TEJA WEDDING STUDIO</small>
+</footer>
+
+</main>
+
+<button class="music-btn" id="musicBtn"
+ onclick="toggleMusic()">♫</button>
+
+<!-- Add your licensed instrumental audio as music.mp3 -->
+<audio id="weddingMusic" loop preload="none">
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let musicOn=false;
+
+function bellSound(){
+ try{
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AudioContext();
+  [660,880].forEach((freq,i)=>{
+   const osc=ctx.createOscillator();
+   const gain=ctx.createGain();
+   osc.frequency.value=freq;
+   osc.type="sine";
+   gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.16);
+   gain.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+i*.16+.03);
+   gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.16+.65);
+   osc.connect(gain);
+   gain.connect(ctx.destination);
+   osc.start(ctx.currentTime+i*.16);
+   osc.stop(ctx.currentTime+i*.16+.7);
+  });
+ }catch(e){}
+}
+
+function openCard(){
+ const cover=document.getElementById("cover");
+ const invitation=document.getElementById("invitation");
+ invitation.style.display="block";
+ cover.style.display="none";
+ document.getElementById("musicBtn").style.display="block";
+
+ bellSound();
+
+ const music=document.getElementById("weddingMusic");
+ music.volume=.35;
+ music.play().then(()=>{
+  musicOn=true;
+  document.getElementById("musicBtn").textContent="♫";
+ }).catch(()=>{
+  document.getElementById("musicBtn").textContent="♫";
+ });
+
+ document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function toggleMusic(){
+ const music=document.getElementById("weddingMusic");
+ if(music.paused){
+  music.play().then(()=>{
+   musicOn=true;
+   document.getElementById("musicBtn").textContent="♫";
+  }).catch(()=>{});
+ }else{
+  music.pause();
+  musicOn=false;
+  document.getElementById("musicBtn").textContent="🔇";
+ }
+}
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add("visible");
+ });
+},{threshold:.12});
+
+function updateCountdown(){
+ const target=new Date("2026-12-18T20:05:00+05:30").getTime();
+ const diff=target-Date.now();
+
+ if(diff<=0){
+  document.getElementById("countdown").innerHTML=
+  "<p>Wedding Day Has Arrived! ❀</p>";
+  return;
+ }
+
+ const values={
+  days:Math.floor(diff/86400000),
+  hours:Math.floor(diff%86400000/3600000),
+  minutes:Math.floor(diff%3600000/60000),
+  seconds:Math.floor(diff%60000/1000)
+ };
+
+ Object.keys(values).forEach(key=>{
+  document.getElementById(key).textContent=
+  String(values[key]).padStart(2,"0");
+ });
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
