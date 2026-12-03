@@ -8,302 +8,433 @@
 
 <style>
 :root{
-  --pink:#8e345d;
-  --deep:#57233e;
-  --gold:#c49a45;
-  --lightgold:#f3dfaa;
-  --cream:#fff8ed;
+  --gold:#d7ad58;
+  --gold-light:#ffe8ad;
+  --pink:#8b3859;
+  --cream:#fff9ef;
+  --dark:#4c2038;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  color:#542c3d;
   font-family:'Noto Serif Telugu',serif;
-  background:
-    radial-gradient(circle at 10% 10%,#ffe4e8,transparent 30%),
-    radial-gradient(circle at 90% 80%,#f7e3bd,transparent 30%),
-    var(--cream);
+  color:#593447;
+  background:linear-gradient(135deg,#fff9ef,#f8e9e1,#fff7e8);
   overflow-x:hidden;
 }
-button{font-family:inherit}
-.hidden{display:none!important}
 
-/* Floating flowers */
-.petal{
-  position:fixed;top:-35px;z-index:5;pointer-events:none;
-  animation:fall linear infinite;
-  opacity:.75;
-}
-@keyframes fall{
-  to{transform:translate3d(70px,110vh,0) rotate(480deg)}
-}
-
-/* Opening screen */
+/* ROYAL OPENING */
 #opening{
   min-height:100svh;
-  display:flex;align-items:center;justify-content:center;
-  padding:25px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   text-align:center;
-  background:
-    radial-gradient(ellipse at center,#fff9ee 0%,#f8e5d9 55%,#e9c2c7 100%);
-  position:relative;overflow:hidden;
-}
-#opening:before,#opening:after{
-  content:"❀";position:absolute;color:#c69b55;
-  font-size:100px;opacity:.25;
-}
-#opening:before{top:12px;left:18px}
-#opening:after{bottom:12px;right:18px}
-.opening-inner{max-width:520px;width:100%;position:relative;z-index:2}
-.om{font-size:42px;color:var(--gold);text-shadow:0 3px 10px #c49a4566}
-.opening-title{color:var(--deep);font-size:clamp(22px,5vw,34px);margin:8px 0}
-.opening-sub{color:#936044;font-size:15px}
-.envelope-scene{
-  perspective:1100px;
-  width:min(310px,85vw);
-  height:205px;
-  margin:38px auto 28px;
+  padding:25px 15px;
   position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%,#fffdf7 0%,#f8ead8 48%,#d9b98d 100%);
 }
-.envelope{
-  width:100%;height:100%;position:absolute;
-  transform-style:preserve-3d;
-  filter:drop-shadow(0 18px 18px #6a344333);
-}
-.env-back{
-  position:absolute;inset:0;
-  background:linear-gradient(135deg,#a96b36,#f0d18b,#a66a36);
-  border-radius:8px;
-}
-.env-front{
-  position:absolute;inset:0;
-  background:linear-gradient(145deg,#f6dca2,#c38c43);
-  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
-  border-radius:8px;
-  z-index:3;
-}
-.env-side{
-  position:absolute;inset:0;
-  background:linear-gradient(145deg,#e9c47d,#b77b38);
-  clip-path:polygon(0 0,50% 58%,0 100%);
-  z-index:2;
-}
-.env-side.right{
-  clip-path:polygon(100% 0,50% 58%,100% 100%);
-}
-.env-flap{
-  position:absolute;inset:0;
-  background:linear-gradient(145deg,#f8e5b5,#c18b42);
-  clip-path:polygon(0 0,100% 0,50% 65%);
-  transform-origin:top;
-  transition:transform 1.2s ease;
-  z-index:5;
-  backface-visibility:hidden;
-}
-.seal{
-  position:absolute;z-index:6;left:50%;top:48%;
-  transform:translate(-50%,-50%);
-  width:58px;height:58px;border-radius:50%;
-  display:grid;place-items:center;
-  background:radial-gradient(circle,#fff0bd,#c28b3e);
-  color:#7d3a42;font-size:28px;
-  box-shadow:0 4px 12px #74421d66;
-  transition:opacity .5s;
-}
-.invitation-paper{
-  position:absolute;left:8%;right:8%;bottom:12px;height:80%;
-  background:#fffaf0;border:1px solid #d5ad64;
-  display:flex;align-items:center;justify-content:center;
-  color:#9a6630;font-size:20px;
-  transform:translateY(0);transition:transform 1.4s ease;
-  z-index:1;
-}
-.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
-.envelope.open .invitation-paper{transform:translateY(-115px);z-index:4}
-.envelope.open .seal{opacity:0}
-.open-btn{
-  border:1px solid #f4d99b;
-  border-radius:50px;padding:14px 30px;
-  background:linear-gradient(135deg,#7b2d50,#b75d78);
-  color:white;font-size:17px;
-  box-shadow:0 8px 22px #8c3a5b44;
-  cursor:pointer;transition:.3s;
-}
-.open-btn:active{transform:scale(.96)}
-.hint{font-size:12px;color:#946c59;margin-top:14px}
-
-/* Main invitation */
-#invitation{display:none;animation:appear 1.2s ease}
-@keyframes appear{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
-.hero{
-  text-align:center;padding:55px 16px 35px;
-  position:relative;overflow:hidden;
-}
-.hero:before{
-  content:"";position:absolute;inset:15px;
-  border:1px solid #c49a4566;border-radius:180px 180px 18px 18px;
+#opening:before{
+  content:"";
+  position:absolute;
+  inset:13px;
+  border:1px solid #c59b50;
+  border-radius:4px;
   pointer-events:none;
 }
-.hero-ornament{font-size:35px;color:var(--gold);animation:float 4s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-10px) rotate(5deg)}}
-.small-label{color:#a06d3f;letter-spacing:2px;font-size:13px}
-.hero h1{
-  font-size:clamp(27px,6vw,44px);
-  color:var(--deep);line-height:1.6;
-  margin:12px 0;
-  text-shadow:0 3px 12px #c49a4522;
+#opening:after{
+  content:"";
+  position:absolute;
+  inset:20px;
+  border:1px solid #d8b97677;
+  pointer-events:none;
 }
-.hero h2{font-size:clamp(23px,5vw,36px);color:#a34c6d;margin:10px 0}
-.gold-line{width:100px;height:2px;margin:18px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.hero-date{font-size:17px;color:#8a6048}
+.opening-inner{
+  position:relative;
+  z-index:2;
+  width:min(480px,100%);
+}
+.om{
+  font-size:48px;
+  color:#a9782d;
+  text-shadow:0 3px 15px #c99b4d66;
+  animation:omGlow 3s ease-in-out infinite;
+}
+@keyframes omGlow{
+  50%{text-shadow:0 0 28px #d6a64c}
+}
+.opening-kicker{
+  color:#9a713b;
+  letter-spacing:2px;
+  font-size:13px;
+}
+.opening-title{
+  color:#642d48;
+  font-size:clamp(24px,6vw,35px);
+  margin:10px 0;
+}
+.opening-sub{
+  color:#8a694d;
+  font-size:14px;
+  line-height:1.9;
+}
 
-/* 3D devotional panels */
+/* GOLDEN SPARKLES */
+.sparkle{
+  position:absolute;
+  color:#bd8b37;
+  font-size:17px;
+  pointer-events:none;
+  animation:twinkle 2.5s ease-in-out infinite;
+  text-shadow:0 0 12px #d7ae59;
+}
+.sparkle:nth-child(1){top:14%;left:13%;animation-delay:.2s}
+.sparkle:nth-child(2){top:25%;right:12%;animation-delay:1s}
+.sparkle:nth-child(3){bottom:19%;left:17%;animation-delay:1.5s}
+.sparkle:nth-child(4){bottom:13%;right:15%;animation-delay:.7s}
+.sparkle:nth-child(5){top:48%;left:5%;animation-delay:1.8s}
+.sparkle:nth-child(6){top:53%;right:6%;animation-delay:.4s}
+@keyframes twinkle{
+  0%,100%{opacity:.25;transform:scale(.7) rotate(0)}
+  50%{opacity:1;transform:scale(1.5) rotate(90deg)}
+}
+
+/* 3D ENVELOPE */
+.envelope-scene{
+  width:min(320px,84vw);
+  height:220px;
+  margin:38px auto 30px;
+  perspective:1200px;
+}
+.envelope{
+  position:relative;
+  width:100%;
+  height:100%;
+  transform-style:preserve-3d;
+  filter:drop-shadow(0 20px 18px #51301d44);
+}
+.env-back{
+  position:absolute;
+  inset:0;
+  border-radius:7px;
+  background:linear-gradient(135deg,#95602b,#f4d58e 48%,#a56c30);
+  border:1px solid #8e5d29;
+}
+.env-front{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  border-radius:7px;
+  background:linear-gradient(145deg,#f3d28c,#c38d42 60%,#a56d32);
+  clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);
+}
+.env-left,.env-right{
+  position:absolute;
+  inset:0;
+  z-index:3;
+  background:linear-gradient(145deg,#f6dfa8,#b77b36);
+  clip-path:polygon(0 0,50% 58%,0 100%);
+}
+.env-right{
+  clip-path:polygon(100% 0,50% 58%,100% 100%);
+  background:linear-gradient(215deg,#f3d99e,#a96c32);
+}
+.env-flap{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  transform-origin:top center;
+  transform:rotateX(0deg);
+  transition:transform 1.35s cubic-bezier(.2,.75,.25,1);
+  backface-visibility:visible;
+  background:linear-gradient(145deg,#ffe9b5,#d5a453);
+  clip-path:polygon(0 0,100% 0,50% 67%);
+}
+.env-seal{
+  position:absolute;
+  z-index:8;
+  width:61px;
+  height:61px;
+  left:50%;
+  top:49%;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:#71374a;
+  font-size:29px;
+  background:radial-gradient(circle at 35% 30%,#fff0bd,#d0a04d 70%,#98652c);
+  border:2px solid #f8e2a9;
+  box-shadow:0 4px 14px #5b351e66,inset 0 0 0 3px #b77d35;
+  transition:opacity .5s,transform .7s;
+}
+.invitation-paper{
+  position:absolute;
+  z-index:2;
+  left:9%;
+  right:9%;
+  bottom:12px;
+  height:83%;
+  padding:15px 8px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  border:2px solid #c59a4b;
+  background:linear-gradient(145deg,#fffdf5,#f8ebd2);
+  color:#8a5d2b;
+  transform:translateY(0) scale(.95);
+  transition:transform 1.5s cubic-bezier(.2,.8,.2,1);
+  box-shadow:inset 0 0 0 5px #e6cf9e66;
+}
+.paper-om{font-size:24px}
+.paper-title{font-size:18px;font-weight:bold}
+.paper-line{font-size:11px;margin-top:5px;color:#a1743b}
+.envelope.open .env-flap{
+  transform:rotateX(180deg);
+}
+.envelope.open .invitation-paper{
+  z-index:7;
+  transform:translateY(-115px) scale(1.04);
+}
+.envelope.open .env-seal{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(1.8);
+}
+
+.open-btn{
+  border:1px solid #f7dfaa;
+  border-radius:50px;
+  padding:14px 30px;
+  color:#fff8e9;
+  font-size:16px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#63304a,#a64d6a);
+  box-shadow:0 8px 24px #71354c55,inset 0 1px 2px #ffffff55;
+  transition:transform .3s,box-shadow .3s;
+}
+.open-btn:active{transform:scale(.96)}
+.open-btn:disabled{opacity:.7}
+.opening-hint{font-size:12px;color:#967653;margin-top:15px}
+
+/* MAIN INVITATION */
+#invitation{display:none;animation:mainReveal 1.4s ease}
+@keyframes mainReveal{
+  from{opacity:0;transform:translateY(35px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero{
+  text-align:center;
+  padding:55px 16px 35px;
+  position:relative;
+}
+.hero-frame{
+  max-width:850px;
+  margin:auto;
+  padding:30px 15px;
+  border:1px solid #c9a45f;
+  border-radius:160px 160px 18px 18px;
+  background:linear-gradient(145deg,#fffdf7,#f9ebdf);
+  box-shadow:0 12px 30px #7d4a2415;
+}
+.hero-symbol{font-size:43px;color:#b4863e}
+.hero h1{
+  color:#633049;
+  font-size:clamp(24px,5vw,38px);
+  line-height:1.7;
+}
+.hero h2{color:#a24e6b;font-size:clamp(22px,5vw,34px)}
+.gold-line{
+  width:110px;height:2px;margin:18px auto;
+  background:linear-gradient(90deg,transparent,#c69b4e,transparent);
+}
+.hero-date{color:#946c42;font-size:16px}
+
+/* DEVOTIONAL PANELS */
 .devotional-wrap{
-  display:grid;grid-template-columns:1fr 1fr;
-  gap:14px;max-width:850px;margin:15px auto 35px;padding:0 16px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  max-width:850px;
+  margin:25px auto;
+  padding:0 15px;
 }
 .devotional{
-  min-height:170px;border:1px solid #d6b56f;
-  border-radius:18px;padding:20px 10px;
   text-align:center;
-  background:linear-gradient(145deg,#fffdf6,#f7e5d8);
-  box-shadow:0 12px 25px #7b3e2917;
-  transform-style:preserve-3d;
-  animation:cardfloat 5s ease-in-out infinite;
+  padding:22px 10px;
+  min-height:160px;
+  border:1px solid #d2b16d;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fffdf7,#f5e5d4);
+  box-shadow:0 12px 25px #68401c18;
+  transform:perspective(700px) rotateY(-2deg);
+  animation:devFloat 5s ease-in-out infinite;
 }
 .devotional:nth-child(2){animation-delay:1.2s}
-@keyframes cardfloat{
-  0%,100%{transform:perspective(700px) rotateY(-2deg) translateY(0)}
-  50%{transform:perspective(700px) rotateY(2deg) translateY(-7px)}
+@keyframes devFloat{
+  50%{transform:perspective(700px) rotateY(3deg) translateY(-6px)}
 }
 .devotional-symbol{
-  font-size:53px;display:block;
-  filter:drop-shadow(0 8px 5px #9d673344);
+  display:block;
+  font-size:49px;
+  filter:drop-shadow(0 7px 6px #9c6d3544);
 }
-.devotional strong{display:block;color:#8c3d56;margin-top:8px;font-size:17px}
-.devotional small{color:#986c4e}
+.devotional strong{display:block;color:#8b3e59;margin-top:9px}
+.devotional small{display:block;color:#92704e;margin-top:5px;font-size:12px}
 
-/* Sections */
+/* CONTENT CARDS */
 .section{
   width:min(900px,92%);
-  margin:28px auto;padding:30px 22px;
-  border:1px solid #d8b873;
-  border-radius:22px;
-  background:linear-gradient(145deg,#fffdf7,#fff3ed);
+  margin:28px auto;
+  padding:30px 20px;
+  border:1px solid #d4b16a;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fffdf7,#fff3e9);
   box-shadow:0 12px 30px #71364b12;
   text-align:center;
   position:relative;
 }
 .section:before{
-  content:"✿";position:absolute;top:8px;left:13px;
-  color:#c39b54;font-size:21px;opacity:.6;
+  content:"✧";
+  position:absolute;
+  top:9px;left:14px;
+  color:#c39b54;
+  font-size:22px;
 }
-.section h2{color:#8c3a58;font-size:23px;margin:5px 0 15px}
+.section h2{color:#873954;font-size:22px;margin:5px 0 17px}
 .section p{line-height:2;margin:7px 0;font-size:15px}
 .name{
-  color:#9a4567;font-size:clamp(25px,6vw,37px);
+  color:#9c4968;
+  font-size:clamp(25px,6vw,36px);
   font-weight:700;
   text-shadow:0 3px 12px #d9ad6a55;
-  animation:nameglow 3s ease-in-out infinite;
+  animation:nameGlow 3s ease-in-out infinite;
 }
-@keyframes nameglow{50%{text-shadow:0 0 20px #d3a64e99}}
-.and{color:#c09243;font-size:26px;margin:5px}
-.parents{font-size:15px;color:#765344;line-height:2}
-.event-date{color:#8f3c5c;font-size:21px;font-weight:bold}
-.time{color:#a06c3d;font-size:18px}
-.ornament{font-size:25px;color:#c39a4c;margin:8px}
+@keyframes nameGlow{
+  50%{text-shadow:0 0 20px #d3a64e99}
+}
+.and{color:#bd9145;font-size:25px;margin:7px}
+.parents{color:#765344;line-height:2}
+.event-date{color:#8d3c5c;font-size:21px;font-weight:bold}
+.time{color:#9b6b39;font-size:18px}
+.ornament{font-size:22px;color:#b78c47;margin:10px}
 
-/* 3D flower ring */
-.flower-ring{
-  width:110px;height:110px;margin:18px auto;
-  position:relative;transform-style:preserve-3d;
-  animation:spin 18s linear infinite;
-}
-.flower-ring span{
-  position:absolute;left:50%;top:50%;
-  font-size:35px;transform-origin:0 0;
-}
-.flower-ring span:nth-child(1){transform:rotate(0deg) translateX(35px)}
-.flower-ring span:nth-child(2){transform:rotate(60deg) translateX(35px)}
-.flower-ring span:nth-child(3){transform:rotate(120deg) translateX(35px)}
-.flower-ring span:nth-child(4){transform:rotate(180deg) translateX(35px)}
-.flower-ring span:nth-child(5){transform:rotate(240deg) translateX(35px)}
-.flower-ring span:nth-child(6){transform:rotate(300deg) translateX(35px)}
-@keyframes spin{to{transform:rotateY(360deg) rotateZ(360deg)}}
-
-/* Countdown */
+/* COUNTDOWN */
 .countdown{
-  display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:18px;
 }
 .count-box{
-  min-width:68px;padding:13px 9px;border-radius:13px;
-  background:linear-gradient(145deg,#7c3152,#b35e78);
-  color:white;box-shadow:0 6px 15px #71364b33;
+  min-width:68px;
+  padding:13px 9px;
+  border-radius:12px;
+  color:white;
+  background:linear-gradient(145deg,#71324e,#b35c78);
+  box-shadow:0 6px 15px #71364b33;
 }
 .count-box b{display:block;font-family:Arial;font-size:25px}
 .count-box span{font-size:12px}
-
-/* Buttons and footer */
 .map-btn{
-  display:inline-block;margin:12px 5px 0;padding:11px 18px;
-  border-radius:30px;background:linear-gradient(135deg,#8d385a,#bd7182);
-  color:white;text-decoration:none;font-size:14px;
+  display:inline-block;
+  margin:12px 5px 0;
+  padding:11px 19px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#793550,#b75f7a);
+  color:white;
+  text-decoration:none;
+  font-size:14px;
   box-shadow:0 5px 14px #8d385a33;
 }
-footer{text-align:center;padding:28px 10px 35px;color:#98745d;font-size:12px}
+footer{
+  text-align:center;
+  padding:28px 10px 35px;
+  color:#98745d;
+  font-size:12px;
+}
 footer strong{color:#a34e6c;letter-spacing:1px}
-.music-note{font-size:12px;color:#9b775f;margin-top:12px}
 
 @media(max-width:520px){
   .devotional-wrap{gap:9px}
-  .devotional{min-height:150px;padding:16px 6px}
-  .devotional-symbol{font-size:43px}
+  .devotional{padding:16px 6px;min-height:145px}
+  .devotional-symbol{font-size:42px}
   .section{padding:26px 14px}
-  .hero{padding-top:45px}
+  .hero{padding-top:35px}
+  .envelope-scene{height:195px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  *,*:before,*:after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
 
 <body>
 
+<!-- ROYAL ENVELOPE OPENING -->
 <section id="opening">
+  <span class="sparkle">✦</span>
+  <span class="sparkle">✧</span>
+  <span class="sparkle">✦</span>
+  <span class="sparkle">✧</span>
+  <span class="sparkle">✦</span>
+  <span class="sparkle">✧</span>
+
   <div class="opening-inner">
     <div class="om">ॐ</div>
-    <div class="small-label">శ్రీ గణేశాయ నమః</div>
+    <div class="opening-kicker">శ్రీ గణేశాయ నమః</div>
     <h1 class="opening-title">శుభ వివాహ ఆహ్వానం</h1>
-    <p class="opening-sub">మా ఆహ్వానాన్ని స్వీకరించి మంగళప్రదమైన ఈ వేడుకలో పాల్గొనండి</p>
+    <p class="opening-sub">
+      మా ఆహ్వానాన్ని స్వీకరించి<br>
+      ఈ మంగళకరమైన వేడుకలో పాల్గొనండి
+    </p>
 
     <div class="envelope-scene">
       <div class="envelope" id="envelope">
         <div class="env-back"></div>
-        <div class="invitation-paper">శుభలేఖ</div>
-        <div class="env-side"></div>
-        <div class="env-side right"></div>
+
+        <div class="invitation-paper">
+          <div class="paper-om">ॐ</div>
+          <div class="paper-title">శుభలేఖ</div>
+          <div class="paper-line">శాండిల్య వెంకట్ ✦ జ్యోతి లత</div>
+        </div>
+
+        <div class="env-left"></div>
+        <div class="env-right"></div>
         <div class="env-front"></div>
         <div class="env-flap"></div>
-        <div class="seal">ॐ</div>
+        <div class="env-seal">ॐ</div>
       </div>
     </div>
 
-    <button class="open-btn" onclick="openInvitation()">✉ ఆహ్వాన పత్రిక తెరవండి</button>
-    <div class="hint">మీ కోసం ప్రేమతో రూపొందించిన వివాహ ఆహ్వానం</div>
+    <button class="open-btn" id="openButton" onclick="openInvitation()">
+      ✉ ఆహ్వాన పత్రిక తెరవండి
+    </button>
+    <div class="opening-hint">మీ కోసం ప్రేమతో రూపొందించిన వివాహ ఆహ్వానం</div>
   </div>
 </section>
 
+<!-- MAIN INVITATION -->
 <main id="invitation">
 
   <header class="hero">
-    <div class="hero-ornament">❀ ❁ ❀</div>
-    <div class="small-label">శ్రీ విఘ్నేశ్వరాయ నమః</div>
-    <h1>శ్రీ సీతారామచంద్రుల అనుగ్రహంతో</h1>
-    <div class="gold-line"></div>
-    <p>మా ఇంట జరిగే శుభకార్యానికి మీకు సాదర ఆహ్వానం</p>
-    <h2>శుభ వివాహ మహోత్సవం</h2>
-    <div class="hero-date">18 డిసెంబర్ 2026 • శుక్రవారం</div>
+    <div class="hero-frame">
+      <div class="hero-symbol">ॐ</div>
+      <div class="opening-kicker">శ్రీ విఘ్నేశ్వరాయ నమః</div>
+      <h1>శ్రీ సీతారామచంద్రుల అనుగ్రహంతో</h1>
+      <div class="gold-line"></div>
+      <p>మా ఇంట జరిగే శుభకార్యానికి మీకు సాదర ఆహ్వానం</p>
+      <h2>శుభ వివాహ మహోత్సవం</h2>
+      <div class="hero-date">18 డిసెంబర్ 2026 • శుక్రవారం</div>
+    </div>
   </header>
 
   <div class="devotional-wrap">
@@ -313,30 +444,27 @@ footer strong{color:#a34e6c;letter-spacing:1px}
       <small>విఘ్నాలు తొలగించి శుభం కలుగజేయు గణనాథుడు</small>
     </div>
     <div class="devotional">
-      <span class="devotional-symbol">🌺</span>
+      <span class="devotional-symbol">🏹</span>
       <strong>శ్రీ సీతారాములవారికి నమః</strong>
       <small>సీతారాముల ఆశీస్సులతో శుభమస్తు</small>
     </div>
   </div>
 
   <section class="section">
-    <div class="ornament">❀ ✧ ❀</div>
+    <div class="ornament">✧ ❖ ✧</div>
     <h2>వధూవరుల శుభ పరిచయం</h2>
     <p>చి. చిరంజీవి</p>
     <div class="name">శాండిల్య వెంకట్</div>
     <div class="and">✧ & ✧</div>
     <p>చి. లా.సౌ.</p>
     <div class="name">జ్యోతి లత</div>
-    <div class="flower-ring">
-      <span>🌸</span><span>🌼</span><span>🌸</span>
-      <span>🌼</span><span>🌸</span><span>🌼</span>
-    </div>
+    <div class="ornament">✧ ❖ ✧</div>
     <p>వీరి వివాహ శుభకార్యానికి మీరంతా విచ్చేసి వధూవరులను ఆశీర్వదించవలసిందిగా మనవి.</p>
   </section>
 
   <section class="section">
     <h2>వధువు తల్లిదండ్రులు</h2>
-    <div class="ornament">❀</div>
+    <div class="ornament">❖</div>
     <p><strong>శ్రీ తుమ్మల హరి కృష్ణ</strong></p>
     <p><strong>శ్రీమతి కృష్ణ కుమారి</strong></p>
     <p>వారి ఆశీస్సులతో...</p>
@@ -344,14 +472,14 @@ footer strong{color:#a34e6c;letter-spacing:1px}
 
   <section class="section">
     <h2>ఆహ్వానించువారు</h2>
-    <div class="ornament">❀</div>
+    <div class="ornament">❖</div>
     <p><strong>అన్నె రాజేశ్వరరావు</strong></p>
     <p><strong>శ్రీమతి కొనేరు జయ ప్రభ</strong></p>
     <p>మీ రాక కోసం ఎదురుచూస్తూ...</p>
   </section>
 
   <section class="section">
-    <h2>💍 వివాహ మహోత్సవం</h2>
+    <h2>వివాహ మహోత్సవం</h2>
     <div class="event-date">18 డిసెంబర్ 2026</div>
     <p>శుక్రవారం</p>
     <div class="time">ముహూర్తం: రాత్రి 8:05 గంటలకు</div>
@@ -361,13 +489,12 @@ footer strong{color:#a34e6c;letter-spacing:1px}
     <p>కమ్మంగుంట రోడ్, నూజివీడు</p>
     <a class="map-btn" target="_blank" rel="noopener"
        href="https://www.google.com/maps/search/?api=1&query=Varalakshmi+Kalyanamandapam+Kammangunta+Road+Nuzvid">
-       📍 వివాహ వేదిక 
-      <p>📍 Visit Location</p>
+       📍 Visit Location
     </a>
   </section>
 
   <section class="section">
-    <h2>🌸 రిసెప్షన్ & విందు</h2>
+    <h2>రిసెప్షన్ & విందు</h2>
     <div class="event-date">20 డిసెంబర్ 2026</div>
     <p>ఆదివారం</p>
     <div class="time">ఉదయం 11:00 గంటలకు</div>
@@ -378,8 +505,7 @@ footer strong{color:#a34e6c;letter-spacing:1px}
     <p>నున్న, విజయవాడ – 7</p>
     <a class="map-btn" target="_blank" rel="noopener"
        href="https://www.google.com/maps/search/?api=1&query=Anne+Vari+Kalyanamandapam+Opp+Kamineni+Hospital+100+Feet+Road+Nunna+Vijayawada">
-       📍 రిసెప్షన్ వేదిక
-      <p>📍 Visit Location</p>
+       📍 Visit Location
     </a>
   </section>
 
@@ -395,7 +521,7 @@ footer strong{color:#a34e6c;letter-spacing:1px}
   </section>
 
   <section class="section">
-    <div class="ornament">🌸 ❀ 🌸</div>
+    <div class="ornament">✧ ❖ ✧</div>
     <h2>మీ రాకే మా ఆనందం</h2>
     <p>మీ కుటుంబ సమేత విచ్చేతతో మా శుభకార్యం మరింత ఆనందమయం కావాలని కోరుకుంటున్నాము.</p>
     <p><strong>తప్పక విచ్చేసి వధూవరులను ఆశీర్వదించండి.</strong></p>
@@ -411,73 +537,75 @@ footer strong{color:#a34e6c;letter-spacing:1px}
 <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
 
 <script>
-let opened = false;
+let opened=false;
 
 function playBell(){
   try{
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AudioContext();
-    const oscillator = ctx.createOscillator();
-    const gain = ctx.createGain();
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(880,ctx.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+1.4);
-    gain.gain.setValueAtTime(0.22,ctx.currentTime);
+    const AudioContext=window.AudioContext||window.webkitAudioContext;
+    const ctx=new AudioContext();
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+
+    osc.type="sine";
+    osc.frequency.setValueAtTime(880,ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(440,ctx.currentTime+1.5);
+
+    gain.gain.setValueAtTime(0.18,ctx.currentTime);
     gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+2);
-    oscillator.connect(gain);
+
+    osc.connect(gain);
     gain.connect(ctx.destination);
-    oscillator.start();
-    oscillator.stop(ctx.currentTime+2);
-  }catch(e){}
+    osc.start();
+    osc.stop(ctx.currentTime+2);
+  }catch(error){}
 }
 
 function openInvitation(){
   if(opened)return;
   opened=true;
+
+  const button=document.getElementById("openButton");
+  button.disabled=true;
+  button.textContent="ఆహ్వాన పత్రిక తెరుచుకుంటోంది...";
+
   document.getElementById("envelope").classList.add("open");
   playBell();
 
   setTimeout(()=>{
     document.getElementById("opening").style.display="none";
     document.getElementById("invitation").style.display="block";
-    window.scrollTo({top:0,behavior:"smooth"});
+    window.scrollTo({top:0,behavior:"instant"});
+
     const music=document.getElementById("bgMusic");
     music.volume=0.35;
     music.play().catch(()=>{});
-    createPetals();
-  },1600);
-}
-
-function createPetals(){
-  const symbols=["🌸","🌺","✿","❀"];
-  for(let i=0;i<15;i++){
-    const petal=document.createElement("span");
-    petal.className="petal";
-    petal.textContent=symbols[Math.floor(Math.random()*symbols.length)];
-    petal.style.left=Math.random()*100+"vw";
-    petal.style.animationDuration=(8+Math.random()*10)+"s";
-    petal.style.animationDelay=(Math.random()*8)+"s";
-    petal.style.fontSize=(13+Math.random()*12)+"px";
-    document.body.appendChild(petal);
-  }
+  },2200);
 }
 
 function updateCountdown(){
-  // 18 December 2026, 8:05 PM IST
   const target=new Date("2026-12-18T20:05:00+05:30").getTime();
   const now=Date.now();
   const diff=target-now;
+
   if(diff<=0){
-    document.querySelector(".countdown").innerHTML="<p>శుభ ముహూర్త సమయం వచ్చేసింది! 💐</p>";
+    document.querySelector(".countdown").innerHTML=
+      "<p>శుభ ముహూర్త సమయం వచ్చేసింది!</p>";
     return;
   }
-  document.getElementById("days").textContent=Math.floor(diff/86400000);
-  document.getElementById("hours").textContent=Math.floor(diff%86400000/3600000);
-  document.getElementById("minutes").textContent=Math.floor(diff%3600000/60000);
-  document.getElementById("seconds").textContent=Math.floor(diff%60000/1000);
+
+  document.getElementById("days").textContent=
+    Math.floor(diff/86400000);
+  document.getElementById("hours").textContent=
+    Math.floor((diff%86400000)/3600000);
+  document.getElementById("minutes").textContent=
+    Math.floor((diff%3600000)/60000);
+  document.getElementById("seconds").textContent=
+    Math.floor((diff%60000)/1000);
 }
 updateCountdown();
 setInterval(updateCountdown,1000);
 </script>
+
 </body>
 </html>
+
