@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="te">
 <head>
@@ -34,8 +35,7 @@ body{
   padding:25px 15px;
   position:relative;
   overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 45%,#fffdf7 0%,#f8ead8 48%,#d9b98d 100%);
+  background:radial-gradient(ellipse at 50% 45%,#fffdf7 0%,#f8ead8 48%,#d9b98d 100%);
 }
 #opening:before{
   content:"";
@@ -359,6 +359,29 @@ footer{
 }
 footer strong{color:#a34e6c;letter-spacing:1px}
 
+/* MUSIC CONTROL */
+#musicControl{
+  display:none;
+  position:fixed;
+  right:16px;
+  bottom:18px;
+  z-index:1000;
+  border:1px solid #f3d99e;
+  border-radius:40px;
+  padding:12px 17px;
+  color:#fff8e9;
+  font-family:'Noto Serif Telugu',serif;
+  font-size:13px;
+  background:linear-gradient(135deg,#63304a,#a64d6a);
+  box-shadow:0 6px 20px #71354c55;
+  cursor:pointer;
+}
+#musicControl:active{transform:scale(.96)}
+#musicControl:focus-visible{
+  outline:3px solid #d7ad58;
+  outline-offset:3px;
+}
+
 @media(max-width:520px){
   .devotional-wrap{gap:9px}
   .devotional{padding:16px 6px;min-height:145px}
@@ -366,6 +389,11 @@ footer strong{color:#a34e6c;letter-spacing:1px}
   .section{padding:26px 14px}
   .hero{padding-top:35px}
   .envelope-scene{height:195px}
+  #musicControl{
+    right:12px;
+    bottom:12px;
+    padding:11px 14px;
+  }
 }
 @media(prefers-reduced-motion:reduce){
   *,*:before,*:after{
@@ -534,10 +562,19 @@ footer strong{color:#a34e6c;letter-spacing:1px}
   </footer>
 </main>
 
+<!-- MUSIC PLAYER -->
 <audio id="bgMusic" src="music.mp3" loop preload="none"></audio>
+
+<button id="musicControl" type="button" onclick="toggleMusic()" aria-label="Music On or Off">
+  🎵 సంగీతం ఆన్
+</button>
 
 <script>
 let opened=false;
+let musicPlaying=false;
+
+const music=document.getElementById("bgMusic");
+const musicButton=document.getElementById("musicControl");
 
 function playBell(){
   try{
@@ -560,6 +597,39 @@ function playBell(){
   }catch(error){}
 }
 
+function updateMusicButton(){
+  if(musicPlaying){
+    musicButton.textContent="🎵 సంగీతం ఆఫ్";
+    musicButton.setAttribute("aria-label","Turn music off");
+  }else{
+    musicButton.textContent="🔇 సంగీతం ఆన్";
+    musicButton.setAttribute("aria-label","Turn music on");
+  }
+}
+
+async function startMusic(){
+  music.volume=0.35;
+
+  try{
+    await music.play();
+    musicPlaying=true;
+    updateMusicButton();
+  }catch(error){
+    musicPlaying=false;
+    updateMusicButton();
+  }
+}
+
+function toggleMusic(){
+  if(musicPlaying){
+    music.pause();
+    musicPlaying=false;
+    updateMusicButton();
+  }else{
+    startMusic();
+  }
+}
+
 function openInvitation(){
   if(opened)return;
   opened=true;
@@ -574,11 +644,11 @@ function openInvitation(){
   setTimeout(()=>{
     document.getElementById("opening").style.display="none";
     document.getElementById("invitation").style.display="block";
-    window.scrollTo({top:0,behavior:"instant"});
+    musicButton.style.display="block";
 
-    const music=document.getElementById("bgMusic");
-    music.volume=0.35;
-    music.play().catch(()=>{});
+    window.scrollTo({top:0,behavior:"auto"});
+
+    startMusic();
   },2200);
 }
 
@@ -602,10 +672,10 @@ function updateCountdown(){
   document.getElementById("seconds").textContent=
     Math.floor((diff%60000)/1000);
 }
+
 updateCountdown();
 setInterval(updateCountdown,1000);
 </script>
 
 </body>
 </html>
-
